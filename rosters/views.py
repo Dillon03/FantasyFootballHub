@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import FantasyTeam, Player
 from .forms import PlayerForm
+from django.contrib.auth.forms import UserCreationForm
 
 
 @login_required
@@ -101,3 +102,18 @@ def create_team(request):
             return redirect("home")
 
     return render(request, "rosters/create_team.html")
+
+def register(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form = UserCreationForm()
+
+    return render(request, "registration/register.html", {
+        "form": form
+    })
+
