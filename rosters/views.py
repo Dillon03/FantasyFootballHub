@@ -1,9 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import FantasyTeam, Player
-from .forms import PlayerForm
+from .forms import PlayerForm, FantasyTeamForm
 from django.contrib.auth.forms import UserCreationForm
-
 
 @login_required
 def home(request):
@@ -92,16 +91,19 @@ def remove_player(request, player_id):
 @login_required
 def create_team(request):
     if request.method == "POST":
-        team_name = request.POST.get("name", "").strip()
+        form = FantasyTeamForm(request.POST)
 
-        if team_name:
-            FantasyTeam.objects.create(
-                name=team_name,
-                owner=request.user
-            )
+        if form.is_valid():
+            team = form.save(commit=False)
+            team.owner = request.user
+            team.save()
             return redirect("home")
+    else:
+        form = FantasyTeamForm()
 
-    return render(request, "rosters/create_team.html")
+    return render(request, "rosters/create_team.html", {
+        "form": form
+    })
 
 def register(request):
     if request.method == "POST":
