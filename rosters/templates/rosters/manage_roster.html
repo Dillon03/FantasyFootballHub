@@ -1,47 +1,63 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Manage Roster - FantasyFootballHub</title>
-</head>
-<body>
-    <h1>FantasyFootballHub</h1>
-    <h2>Manage Roster</h2>
+{% extends "rosters/base.html" %}
 
-    <h3>Team: {{ team.name }}</h3>
+{% block title %}Manage Roster - FantasyFootballHub{% endblock %}
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>Player</th>
-            <th>Position</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
+{% block content %}
 
-        {% for player in team.players.all %}
-        <tr>
-            <td>{{ player.name }}</td>
-            <td>{{ player.get_position_display }}</td>
-            <td>
-                {% if player.is_starter %}
-                    Starter
-                {% else %}
-                    Bench
-                {% endif %}
-            </td>
-            <td>
-                <a href="{% url 'edit_player' player.id %}">Edit</a> |
-                <a href="{% url 'remove_player' player.id %}">Remove</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+<h1>{{ team.name }}</h1>
+<p>Manage your fantasy football roster and starting lineup.</p>
 
-    <p>
-        <a href="{% url 'add_player' %}">Add Player</a>
-    </p>
+<div class="card">
+    <a href="{% url 'add_player' %}" class="btn">+ Add Player</a>
+    <a href="{% url 'home' %}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
 
-    <p>
-        <a href="{% url 'home' %}">Back to Dashboard</a>
-    </p>
-</body>
-</html>
+<div class="card">
+    <h2>Current Roster</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Player Name</th>
+                    <th>NFL Team</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for player in team.players.all %}
+                    <tr>
+                        <td>{{ player.name }}</td>
+                        <td>{{ player.nfl_team }}</td>
+                        <td>{{ player.position }}</td>
+                        <td>
+                            {% if player.is_starter %}
+                                Starter
+                            {% else %}
+                                Bench
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'edit_player' player.id %}" class="btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'remove_player' player.id %}" class="btn btn-danger">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">No players added yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

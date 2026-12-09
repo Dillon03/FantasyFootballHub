@@ -1,23 +1,30 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Remove Player - FantasyFootballHub</title>
-</head>
-<body>
-    <h1>FantasyFootballHub</h1>
-    <h2>Remove Player</h2>
+{% extends "rosters/base.html" %}
 
-    <p>Are you sure you want to remove {{ player.name }}?</p>
+{% block title %}Remove Player - FantasyFootballHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+    <h1>Remove Player</h1>
+
+    <p>Are you sure you want to remove
+        <strong>{{ player.name }}</strong>
+        from your fantasy team?
+    </p>
+
+    <p>This action cannot be undone.</p>
 
     <form method="POST">
         {% csrf_token %}
-        <button type="submit">Yes, Remove Player</button>
-    </form>
 
-    <p>
-        <a href="{% url 'manage_roster' player.team.id %}">
+        <button type="submit" class="btn-danger">
+            Remove Player
+        </button>
+
+        <a href="{% url 'manage_roster' player.team.id %}" class="btn btn-secondary">
             Cancel
         </a>
-    </p>
-</body>
-</html>
+    </form>
+</div>
+
+{% endblock %}

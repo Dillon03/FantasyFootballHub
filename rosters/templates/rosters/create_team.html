@@ -1,18 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Team - FantasyFootballHub</title>
-</head>
-<body>
+{% extends "rosters/base.html" %}
+
+{% block title %}Create Team - FantasyFootballHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
     <h1>Create Fantasy Team</h1>
+    <p>Enter a name for your new fantasy football team.</p>
 
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
 
         <button type="submit">Create Team</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
     </form>
+</div>
 
-    <p><a href="{% url 'home' %}">Back to Home</a></p>
-</body>
-</html>
+{% endblock %}

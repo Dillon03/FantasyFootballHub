@@ -1,49 +1,57 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>FantasyFootballHub</title>
-</head>
-<body>
-    <h1>FantasyFootballHub</h1>
+{% extends "rosters/base.html" %}
 
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
+{% block title %}Dashboard - FantasyFootballHub{% endblock %}
 
-    <p>Manage your fantasy football teams and players.</p>
+{% block content %}
 
-    <h2>My Teams</h2>
-    
-    <p><a href="{% url 'create_team' %}">Create Team</a></p>
-    <p><a href="{% url 'add_player' %}">Add Player</a></p>
+<h1>My Fantasy Dashboard</h1>
+<p>Welcome, {{ user.username }}! Manage your fantasy football teams and players.</p>
 
+<div class="card">
+    <h2>Team Management</h2>
+    <a href="{% url 'create_team' %}" class="btn">+ Create Team</a>
+    <a href="{% url 'add_player' %}" class="btn btn-secondary">+ Add Player</a>
+</div>
+
+<h2>My Teams</h2>
+
+<div class="team-grid">
     {% for team in teams %}
-        <h3>{{ team.name }}</h3>
-        <p>
-    <a href="{% url 'manage_roster' team.id %}">Manage Roster</a>
-</p>
+        <div class="card">
+            <h2>{{ team.name }}</h2>
 
-        <p>Players: {{ team.players.count }}</p>
+            <p><strong>Players:</strong> {{ team.players.count }}</p>
 
-        <h4>Current Roster</h4>
-        <ul>
-            {% for player in team.players.all %}
-                <li>
-                    {{ player.name }} -
-                    {{ player.position }} -
-                    {% if player.is_starter %}
-                        Starter
-                    {% else %}
-                        Bench
-                    {% endif %}
-                </li>
-            {% empty %}
-                <li>No players added yet.</li>
-            {% endfor %}
-        </ul>
+            <h3>Current Roster</h3>
+
+            {% if team.players.all %}
+                <ul>
+                    {% for player in team.players.all %}
+                        <li>
+                            {{ player.name }} - {{ player.position }}
+                            {% if player.is_starter %}
+                                (Starter)
+                            {% else %}
+                                (Bench)
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No players added yet.</p>
+            {% endif %}
+
+            <a href="{% url 'manage_roster' team.id %}" class="btn">
+                Manage Roster
+            </a>
+        </div>
     {% empty %}
-        <p>No fantasy teams created yet.</p>
+        <div class="card">
+            <h3>No Teams Yet</h3>
+            <p>Create your first fantasy football team to get started.</p>
+            <a href="{% url 'create_team' %}" class="btn">Create Team</a>
+        </div>
     {% endfor %}
-</body>
-</html>
+</div>
+
+{% endblock %}

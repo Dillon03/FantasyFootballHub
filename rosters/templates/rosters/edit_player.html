@@ -1,25 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Player - FantasyFootballHub</title>
-</head>
-<body>
-    <h1>FantasyFootballHub</h1>
-    <h2>Edit Player</h2>
+{% extends "rosters/base.html" %}
 
-    <h3>{{ player.name }}</h3>
+{% block title %}Edit Player - FantasyFootballHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+    <h1>Edit Player</h1>
+    <p>Update your player's information or starting status.</p>
 
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
 
         <button type="submit">Save Changes</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
     </form>
+</div>
 
-    <p>
-        <a href="{% url 'manage_roster' player.team.id %}">
-            Cancel
-        </a>
-    </p>
-</body>
-</html>
+{% endblock %}

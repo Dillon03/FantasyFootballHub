@@ -1,21 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Player - FantasyFootballHub</title>
-</head>
-<body>
-    <h1>FantasyFootballHub</h1>
-    <h2>Add Player</h2>
+{% extends "rosters/base.html" %}
+
+{% block title %}Add Player - FantasyFootballHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+    <h1>Add Player</h1>
+    <p>Add a new player to one of your fantasy teams.</p>
 
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit">Save Player</button>
+        <button type="submit">Add Player</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
     </form>
+</div>
 
-    <p>
-        <a href="{% url 'home' %}">Cancel</a>
-    </p>
-</body>
-</html>
+{% endblock %}

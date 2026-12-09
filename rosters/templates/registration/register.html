@@ -1,12 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Register - FantasyFootballHub</title>
-</head>
-<body>
-    <h1>FantasyFootballHub</h1>
+{% extends "rosters/base.html" %}
 
-    <h2>Create an Account</h2>
+{% block title %}Register - FantasyFootballHub{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+    <h1>Create an Account</h1>
+    <p>Register to start managing your fantasy football teams.</p>
 
     <form method="POST">
         {% csrf_token %}
@@ -15,8 +15,10 @@
         <button type="submit">Register</button>
     </form>
 
-    <p>Already have an account?
+    <p>
+        Already have an account?
         <a href="{% url 'login' %}">Login</a>
     </p>
-</body>
-</html>
+</div>
+
+{% endblock %}

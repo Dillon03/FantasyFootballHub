@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FantasyFootballHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'rosters/styles.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="brand">
+                FantasyFootballHub
+            </a>
+
+            <nav class="nav-links">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'home' %}">Dashboard</a>
+                    <a href="{% url 'create_team' %}">Create Team</a>
+                    <a href="{% url 'add_player' %}">Add Player</a>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>FantasyFootballHub | Fantasy Roster Management</p>
+    </footer>
+
+</body>
+</html>
